@@ -1,5 +1,10 @@
 ## Introduction
+
+- Aim: Fulfil the orders of the customers in the optimal way using drones. 
+- Elements
 - The working hours of the system are known.
+
+
 
 ## Agents
 
@@ -17,6 +22,7 @@ Our system is going to have to following agents:
 - The drone has technical limits (weight, speed, wind, hail, etc.).
 - The drone can have technical troubles (engine failure, lost of communication, etc.) or external troubles (vandalism, unexpected storm, etc.) that prevent it to achieve its goal.
 - The drone is owned by a warehouse.
+- Can handle several order in one load.
 
 ### Warehouses
 - A warehouse stores product items.
@@ -30,9 +36,30 @@ Our system is going to have to following agents:
 
 ### Product
 - Product type: a product variant with its own distinctive attributes (weight, price, etc.).
-- Product item: a real object of a certain product type.
+- Product item: a real object of a certain product type. 
+	Product item belongs to an order or is in warehouse stock.
+
+### Order
+- An order specify the items purchased by a client. 
+- The order is considered fulfilled when all of the ordered product items are delivered. 
+- Individual product items can be delivered in multiple steps, in any order.
+- It is valid to deliver the individual product items of an order using multiple drones.
+
+### Environment
+- The environment is on 2 dimensions.
+- Two drone can be at the same position at the same time (Different altitudes)
+- Environment is subject of a weather (Can be different in several position)
 
 
 ## Interaction between agents
-- 
+- Order -> warehouse:
+	- Find available products in closest warehouse(s).
+- Warehouse -> Drone:
+	- Check if a drone is available for an order
+	- Give order
+- Drone -> Warehouse:
+	- Aware change state (Available - Busy)
+	- Alert if trouble (Unexpected event etc)
+- Drone -> Drone:
+	- Alert if trouble (Unexpected event etc)
 
