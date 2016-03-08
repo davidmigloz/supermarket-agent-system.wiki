@@ -1,7 +1,6 @@
 ## Introduction
 
 - Aim: Fulfil the orders of the customers in the optimal way using drones. 
-- Elements
 - The working hours of the system are known.
 
 
