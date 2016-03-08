@@ -29,7 +29,8 @@ Our system is going to have to following agents:
 - At closing time all the drones must be in the warehouse.
 
 ### Product
-
+- Product type: a product variant with its own distinctive attributes (weight, price, etc.).
+- Product item: a real object of a certain product type.
 
 
 ## Interaction between agents
