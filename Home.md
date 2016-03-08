@@ -43,6 +43,7 @@ Our system is going to have to following agents:
 - The order is considered fulfilled when all of the ordered product items are delivered. 
 - Individual product items can be delivered in multiple steps, in any order.
 - It is valid to deliver the individual product items of an order using multiple drones.
+- Order has a deadline delivery date.
 
 ### Environment
 - The environment is on 2 dimensions.
@@ -55,10 +56,15 @@ Our system is going to have to following agents:
 	- Find available products in closest warehouse(s).
 - Warehouse -> Drone:
 	- Check if a drone is available for an order
+	- Load a drone with product items
 	- Give order
 - Drone -> Warehouse:
-	- Aware change state (Available - Busy)
+	- Aware change state (Available weigh - Busy)
+	- Give its available load weigh
+- Drone -> Warehouse / Drone:
 	- Alert if trouble (Unexpected event etc)
-- Drone -> Drone:
-	- Alert if trouble (Unexpected event etc)
-
+	- inform handling trouble
+- Drone -> Customer:
+	- inform delivery
+- Drone -> Order:
+	- inform product item delivery
