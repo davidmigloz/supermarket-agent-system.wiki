@@ -6,12 +6,7 @@
 
 
 ## Agents
-
 Our system is going to have to following agents:
- - Drones
- - Warehouses
- - Product
- - Customers?
 
 ### Drones
 - The drone transports product items from warehouses to customers and between the warehouses.
